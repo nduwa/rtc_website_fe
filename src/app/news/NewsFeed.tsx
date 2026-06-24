@@ -1,11 +1,89 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { ArrowRight, Play, FileText } from "lucide-react";
+import { ArrowRight, Play, FileText, ChevronLeft, ChevronRight } from "lucide-react";
 import { NEWS, NEWS_CATEGORIES, type NewsCategory } from "@/lib/news";
 import { Reveal } from "@/components/Reveal";
 
+/* ------------------------------------------------------------------ */
+/* Image carousel for a single news card                               */
+/* ------------------------------------------------------------------ */
+function ImageCarousel({ images, title }: { images: string[]; title: string }) {
+  const [current, setCurrent] = useState(0);
+  const total = images.length;
+
+  const prev = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setCurrent((c) => (c - 1 + total) % total);
+  };
+  const next = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setCurrent((c) => (c + 1) % total);
+  };
+
+  return (
+    <div className="relative h-52 overflow-hidden group/carousel bg-black">
+      {/* Slides */}
+      {images.map((src, i) => (
+        <img
+          key={src}
+          src={src}
+          alt={`${title} — photo ${i + 1}`}
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
+            i === current ? "opacity-100" : "opacity-0 pointer-events-none"
+          } group-hover/carousel:scale-105 transition-transform duration-500`}
+          style={{ transform: i === current ? undefined : "none" }}
+        />
+      ))}
+
+      {/* Navigation — only shown when there are multiple images */}
+      {total > 1 && (
+        <>
+          {/* Prev button */}
+          <button
+            onClick={prev}
+            aria-label="Previous photo"
+            className="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center opacity-0 group-hover/carousel:opacity-100 transition-opacity hover:bg-black/75"
+          >
+            <ChevronLeft size={18} />
+          </button>
+
+          {/* Next button */}
+          <button
+            onClick={next}
+            aria-label="Next photo"
+            className="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center opacity-0 group-hover/carousel:opacity-100 transition-opacity hover:bg-black/75"
+          >
+            <ChevronRight size={18} />
+          </button>
+
+          {/* Dot indicators */}
+          <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5 z-10">
+            {images.map((_, i) => (
+              <button
+                key={i}
+                onClick={(e) => { e.stopPropagation(); setCurrent(i); }}
+                aria-label={`Go to photo ${i + 1}`}
+                className={`w-1.5 h-1.5 rounded-full transition-all ${
+                  i === current ? "bg-white scale-125" : "bg-white/50"
+                }`}
+              />
+            ))}
+          </div>
+
+          {/* Photo counter badge */}
+          <div className="absolute top-2 right-2 z-10 bg-black/50 text-white text-[10px] font-medium px-2 py-0.5 rounded-full">
+            {current + 1} / {total}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Main feed                                                            */
+/* ------------------------------------------------------------------ */
 export function NewsFeed() {
   const [filter, setFilter] = useState<"All" | NewsCategory>("All");
   const items = filter === "All" ? NEWS : NEWS.filter((n) => n.category === filter);
@@ -34,16 +112,9 @@ export function NewsFeed() {
         {items.map((n, i) => (
           <Reveal key={n.id} delay={(i % 3) * 80}>
             <article className="card overflow-hidden h-full flex flex-col">
-              <div className="relative h-52 overflow-hidden group">
-                <img src={n.image} alt={n.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                {n.isVideo && (
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/30">
-                    <div className="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center">
-                      <Play size={22} className="text-charcoal ml-1" />
-                    </div>
-                  </div>
-                )}
-              </div>
+              {/* Carousel image area */}
+              <ImageCarousel images={n.images} title={n.title} />
+
               <div className="p-6 flex-1 flex flex-col">
                 <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-tan">
                   {n.category === "Media" ? <Play size={12} /> : <FileText size={12} />}
