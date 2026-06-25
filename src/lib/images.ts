@@ -48,6 +48,18 @@ export const IMAGES = {
   newsWorldOfCoffee: `${VIBE}/assets/a9a2fec2-1fe0-4917-a41a-2843592043b1.jpg`,
   newsDocumentary: `${VIBE}/assets/cc360eaf-6247-4aa7-aadb-e15a10d4a929.jpg`,
 
+  // ---- News (user-provided real RTC photos) ----
+  newsSupplierAward: "/images/news-coffee-supplier-award.png",
+  newsSupplierAward2: "/images/news-coffee-supplier-award-2.png",
+  newsMwitoGraduation: "/images/news-mwito-graduation.jpg",
+  newsMwitoGraduation2: "/images/news-mwito-graduation-2.jpg",
+  newsMwitoGraduation3: "/images/news-mwito-graduation-3.jpg",
+  newsMwitoGraduation4: "/images/news-mwito-graduation-4.jpg",
+  newsWomensDay: "/images/news-womens-day.jpg",
+  newsWomensDay2: "/images/news-womens-day-2.png",
+  newsTopSuppliers2021: "/images/news-top-suppliers-2021.jpg",
+  newsGitesiCows: "/images/news-gitesi-cows.jpg",
+
   // ---- Contact ----
   heroContact: `${VIBE}/assets/053f0a6a-5735-432d-8040-d84ccd387edc.png`,
 

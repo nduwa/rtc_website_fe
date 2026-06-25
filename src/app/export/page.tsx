@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ShieldCheck, Ship, Globe } from "lucide-react";
 import { ProcessPage } from "@/components/ProcessPage";
 import { IMAGES } from "@/lib/images";
-
+ 
 export const metadata: Metadata = {
   title: "Export",
   description:
