@@ -1,0 +1,67 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model AdminUser {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String   @db.Text
+  name         String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model NewsItem {
+  id        String   @id
+  category  String
+  date      String
+  title     String   @db.Text
+  excerpt   String   @db.LongText
+  images    Json     // String[] — array of image URLs
+  isVideo   Boolean  @default(false)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Station {
+  id                String  @id
+  no                Int
+  name              String
+  shortName         String
+  created           String
+  certifications    Json    // String[]
+  certified         Boolean
+  district          String
+  province          String
+  sector            String
+  farmers           Int
+  processingMethods String
+  coffeeVarieties   String
+  harvestSeason     String
+  gallery           Json    // String[]
+  thumbnail         String? @db.Text
+  sortOrder         Int     @default(0)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+// Flexible key/value store for all page content, stats, images, and settings
+model SiteContent {
+  id        Int      @id @default(autoincrement())
+  key       String   @unique  // e.g. "home.hero.title"
+  value     String   @db.LongText
+  type      String   @default("text")  // text | image | json
+  label     String   // human-readable label for the admin UI
+  page      String   // e.g. "home", "about", "impact"
+  section   String   @default("general") // e.g. "hero", "mission"
+  updatedAt DateTime @updatedAt
+}
