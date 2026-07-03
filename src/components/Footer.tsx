@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Lock } from "lucide-react";
 import { Logo } from "./Logo";
 
 const quickLinks = [
@@ -67,9 +68,13 @@ export function Footer() {
           <p className="text-[12px] text-cream/40">
             © {new Date().getFullYear()} Rwanda Trading Company. All rights reserved.
           </p>
-          <div className="flex gap-6 text-[12px] text-cream/40">
+          <div className="flex items-center gap-6 text-[12px] text-cream/40">
             <Link href="#" className="hover:text-tan transition-colors">Privacy Policy</Link>
             <Link href="#" className="hover:text-tan transition-colors">Terms of Service</Link>
+            {/* Hidden admin link — not visible to regular visitors */}
+            <Link href="/admin/login" className="opacity-[0.15] hover:opacity-40 transition-opacity" aria-label="Admin">
+              <Lock size={11} className="text-cream/60" />
+            </Link>
           </div>
         </div>
       </div>

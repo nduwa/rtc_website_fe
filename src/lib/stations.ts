@@ -43,6 +43,7 @@ export const STATIONS: Station[] = [
       "https://assets.cdn.filesafe.space/7gCz6zxsbeXVBFjH7TqZ/media/6a2e7166c53e51acc011fc59.png",
       "https://assets.cdn.filesafe.space/7gCz6zxsbeXVBFjH7TqZ/media/6a2aa17a9bdda92b22c00d49.jpg",
       "https://assets.cdn.filesafe.space/7gCz6zxsbeXVBFjH7TqZ/media/6a2aa172ee57e63b960700a1.jpg",
+      "https://farmerimpact.rw/showroom/2026%20Collection/West/RTC%20Gaseke/IMG_3808.jpg",
     ],
   },
   {
